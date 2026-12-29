@@ -10,9 +10,9 @@ the series, I think Eurocom's Zero Hour came closest to capturing the
 atmosphere, attitude, humor and action of Duke Nukem 3D.
 
 Overclocked is my take on what Zero Hour might have been like had it come
-out on the PC instead. I originally explored the idea through a
-[collection of mods for Zero Hour Recompiled](https://dnzh-overclocked.com).
-This native port has allowed me to take the idea considerably further.
+out on the PC instead, which I originally explored through a collection of
+mods for Zero Hour Recompiled. This native port has allowed me to take the 
+idea considerably further.
 
 If you're interested in the history of Zero Hour, I had the pleasure of
 [playing through some of the game with two of its original developers,
