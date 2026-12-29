@@ -239,6 +239,9 @@ Fonts and artwork
 * Vernon Adams for Stardos Stencil Bold and Matthew Desmond for
   Aldrich Regular (SIL Open Font License 1.1).
 * Kenney for Input Prompts and Input Prompts Pixel 1-Bit (CC0).
+* Lukas Holzbeierlein for SLK_img2pixel, used in the creation of the
+  replacement textures.
+  https://github.com/Captain4LK/SoftLK-tools
 
 
 Setup
