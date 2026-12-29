@@ -1,0 +1,753 @@
+Authoring asset replacements
+=============================
+
+Zero Hour Overclocked supports limited replacements for textures, 
+models, sounds and certain animations without modifying the game's 
+source code.
+
+This guide covers the basics of making asset replacements, but the
+best way to learn is simply tinkering with the files yourself. All 
+the official replacement packs were also authored using the same 
+system, and I recommend looking at them for practical examples.
+
+This guide will use commands you can run from Windows PowerShell in
+its examples. You must modify the commands appropriately for your 
+platform if you are following along on Linux or Mac.
+
+    Windows (PowerShell)    .\Overclocked.exe -export
+    Mac                     /Applications/Overclocked.app/Contents/MacOS/Overclocked -export
+    Linux                   ./Overclocked -export
+
+
+Finding an asset you want to replace
+=====================================
+
+The easiest way to get started is to export an original asset and
+then modify it. You can do this in a few different ways.
+
+
+From the Extras menu
+--------------------
+
+From the Main Menu, navigate to Extras > Texture Viewer / Model Viewer.
+Here you can preview and export the original textures, character
+models, weapons and props, even if you have replacements turned on.
+Select a prop in the Model Viewer to see which maps it's placed in.
+
+Hold down the Export key until you see a confirmation. Exported
+assets will appear under a folder called exported/ in the game root.
+
+
+During gameplay
+---------------
+
+In first person, aim at an object or wall and press F2. Open the Inspector 
+tab of the Developer Tools to see the texture or model ID, check which pack 
+supplies a replacement and export the original asset.
+
+
+From the command line
+---------------------
+
+You can export individual assets, ranges or entire categories from
+the command line.
+
+    .\Overclocked.exe -export textures 5645
+    .\Overclocked.exe -export textures 3760-3767
+    .\Overclocked.exe -export characters all
+
+Supported categories are textures, characters, weapons, props,
+models, levels, chapters, sounds and music.
+
+
+Creating a new pack
+===================
+
+All assets except music are loaded into the game as packs.
+A single pack can contain one or multiple types of replacements.
+
+To create a new pack, create a folder under packs/. The name of the
+folder becomes the name of your pack in the Replacements menu of
+the game. Pack names can be up to 63 characters long. You can use
+letters (A-Z, a-z), numbers, spaces, underscores and hyphens.
+Don't start or end the name with a space.
+
+    packs/MyPack/
+        textures/
+        models/
+            weapons/
+            characters/
+            props/
+            casings/
+        interface/
+        skyboxes/
+
+You only need the folders for the types of assets you intend to use.
+The following sections will tell you more about how to replace each
+specific asset type.
+
+You can enable, disable and reorder your packs under Options > Graphics 
+> Replacements. Note that new packs start out turned off. Packs higher 
+in the list take priority and override packs below them.
+
+
+Textures
+========
+
+Textures in Zero Hour are stored as numbered tiles. Each tile has a 
+four-digit ID. To replace tile 5645 you would create a file like this:
+
+    packs/MyPack/
+        textures/tile_5645.png
+
+Names should keep the exact ID, including leading zeros.
+
+Some tiles are marked REFERENCE ONLY in the Texture Viewer.
+You can export these, but you can't replace them individually.
+
+If you have More interactions enabled under gameplay options, you can 
+also have Duke comment on a texture when activate is pressed while 
+looking at it. Create a JSON file with the same name as the texture
+and save it alongside it.
+
+    packs/MyPack/
+        textures/tile_5645.png
+        textures/tile_5645.json
+
+The file should contain the ID of the line you want Duke to say.
+You can use the Sound Player under Extras to find appropriate
+lines. Set Sound Filter to Subtitled to narrow it down. Use the
+number shown under Play Sound.
+
+    {
+        "dnzh_duketalk": 1234
+    }
+
+You can also provide a list of multiple IDs to have Duke choose
+a line at random, or provide your own audio file. For your own
+file, you have the option of providing your own subtitle as well.
+
+    {
+        "dnzh_duketalk_1": 1234,
+        "dnzh_duketalk_2": 1235
+    }
+
+    {
+        "dnzh_duketalk": "greeting.wav",
+        "dnzh_subtitle": "Welcome to Duke Burger!"
+    }
+
+When using a custom line, simply place the WAV file in the same
+folder as the texture and the JSON file.
+
+Custom sound effects should be WAV files no larger than 4 MiB and
+no longer than 12 seconds. Keep any accompanying subtitles to 96
+printable ASCII characters or less.
+
+
+Models
+======
+
+Overclocked supports models in the glTF 2.0 format, both as .gltf
+and .glb files.
+
+You can replace an existing model by creating a folder with the ID
+of the model you want to replace and placing your model inside it.
+
+For example, to replace the potted plant (1617):
+
+    packs/MyPack/
+        models/props/1617/
+            model.gltf
+            model.bin
+            texture_00.png
+            texture_01.png
+            texture_02.png
+            texture_03.png
+
+Or, if you prefer to have everything in a single file:
+
+    packs/MyPack/
+        models/props/1617/
+            model.glb
+
+You can optionally add a name after the ID, separated by an
+underscore. For example, 1617_PLANT. This name will also appear
+in the Replacements menu.
+
+If you simply want to retexture an existing model, copy the whole
+exported folder into your pack and edit the accompanying PNGs.
+
+The official packs also include two special replacements, which go
+under models/specials/. See OC Interface for the Expansion Pak and
+OC Weapons for the enhanced explosion.
+
+
+Working in Blender
+------------------
+
+I recommend starting with an exported model, even if you're
+planning on replacing it entirely. This gives you a reference
+for the scale, orientation and origin of the model.
+
+Overclocked supports a fairly limited subset of glTF. Use
+triangulated meshes, bake any material effects into your textures
+and stick to Linear or Constant interpolation for animations.
+
+Keep the model facing the way it was exported:
+
+    Weapons       The barrel points along -Y and up is +Z.
+    Characters    They face +Z and up is +Y.
+    Props         Up is +Y.
+
+For animated models, I've had the best results with the following
+settings:
+
+    Scene frame rate                                    60 fps
+    +Y Up                                               On
+    Custom Properties                                   On
+    Animation Mode                                      Actions
+    Use Current Frame as Object Rest Transformations     On
+    Always Sample Animations                            Off
+
+Set the frame rate before importing an animated model. Zero Hour
+runs at 30 game ticks per second, so two frames in Blender
+correspond to one game tick.
+
+The names of your actions determine when the game plays them.
+More on this below.
+
+
+Weapons
+-------
+
+Unlike other models, weapons are referred to by their weapon slot
+number when replacing them. You can find this number in the Model
+Viewer under Weapons. Note that this uses the slot order Zero Hour
+uses internally, not the weapon grouping implemented by Overclocked.
+
+To replace the M-80 Blaster (slot 2):
+
+    packs/MyPack/
+        models/weapons/2/
+            model.glb
+
+Weapons also have separate models for how they appear in the world
+as pickups. These can be found under Props, and their IDs are
+displayed alongside the weapon slot number in the Model Viewer.
+
+If several packs replace the same pickup, the highest one in the
+list is used. If one pack has both a weapon model and a pickup
+under props/, the pickup is used.
+
+For some weapons, it makes sense to use different levels of detail
+depending on if the weapon is displayed in third or first person.
+You can give a weapon multiple appearances by using specific folder
+names:
+
+    packs/MyPack/
+        models/weapons/2/
+            first_person/model.glb
+            third_person/model.glb
+            world/model.glb
+
+If you want to use the same weapon model in both first and third
+person, but a different one for the pickup, you can use a folder
+called held/ instead of first_person/ and third_person/.
+
+The Pipe Bomb (10) also has a separate model for the detonator in
+Duke's left hand. When you export the Pipe Bomb, you'll find the
+detonator inside a folder called remote/.
+
+    packs/MyPack/
+        models/weapons/10/
+            model.glb
+            remote/model.glb
+
+
+Positioning the weapon
+----------------------
+
+You can use Empties with specific names to tell the game where
+to position the weapon, Duke's hands and certain effects.
+
+    hand                Where Duke grips the weapon.
+
+    front_hand          Positions Duke's supporting hand.
+
+    foregrip            Parent this to a moving part, such
+                        as the pump of a shotgun, and Duke's
+                        supporting hand will move along with
+                        it in first person.
+
+    arms                Moves the weapon and both of Duke's arms
+                        together in first person, for recoil or
+                        reloading. Parent the weapon to this
+                        Empty, then animate the Empty.
+
+    muzzle              Where the muzzle flash appears.
+
+    eye                 Where Duke's eyes would be in relation
+                        to the weapon. Used to adjust the
+                        weapon position in first person.
+
+If Duke's supporting hand covers a part of the weapon that should
+be in front of it, you can add an Empty called covers_front_hand 
+anywhere in the model. The game will then draw the weapon over the 
+hand in first person.
+
+
+Weapon animations
+-----------------
+
+The following action names are supported:
+
+    idle                Loops between other animations.
+    fire                Plays when firing.
+    fire_start          Plays when starting continuous fire.
+    fire_loop           Loops during continuous fire.
+    fire_end            Plays when ending continuous fire.
+    reload              Reloading a completely empty magazine.
+    reload_early        Reloading with ammunition remaining.
+    fire_single         Firing a single rocket with the Havoc.
+
+You can also append the following to the name of an action,
+in this order:
+
+    _special            Using the secondary ammunition type.
+    _dual               Dual wielding.
+    _dual_left          The left weapon when dual wielding.
+    _first_person       First person only.
+    _third_person       Third person only.
+
+For example, fire_dual_left_first_person would play when firing
+the left weapon while dual wielding in first person.
+
+You don't need to supply all of these animations. In fact, you
+don't need to supply any animations at all for a model to work.
+
+
+Ejecting casings
+----------------
+
+To have a weapon eject casings, place a Single Arrow Empty at
+the ejection port, pointing in the direction you want the casing
+to travel. Name the Empty eject_ followed by the name of the empty 
+case model you want to be spawned. For example, eject_shell.
+
+If you don't want to create your own empty cases, the OC Weapons
+pack includes five model types you can use: pistol, revolver, rifle, 
+shell and gatling. To use them, copy its models/casings/ folder into 
+your pack.
+
+The scale of the Empty (0-1.00) is used to tell the game both 
+when to spawn the empty case, as well as at what speed. Start 
+the Empty at scale 0.
+
+When you want a case to be ejected, increase the scale to at
+least 0.01. The larger the scale, the faster the case will be flung.
+
+You can also supply your own empty case models and sounds for when 
+they hit the ground.
+
+    packs/MyPack/
+        models/casings/shell/
+            model.glb
+            land_1.wav
+            land_2.wav
+
+You can supply up to eight landing sounds for each casing.
+Put shared landing sounds directly under models/casings/ for
+casings that don't have their own.
+
+
+Characters
+==========
+
+Characters in Zero Hour consist of several individual models
+attached to a skeleton.
+
+For example, to replace present day Duke's head and torso:
+
+    packs/MyPack/
+        models/characters/1535/
+            head/model.glb
+            torso/model.glb
+
+When you export a character, the game also creates a file called
+reference.gltf. Open this in Blender to see how the various parts
+of the character fit together. The game doesn't load this file, so
+each part still needs to be exported separately.
+
+The simplest way is to edit each part in its own model.gltf file,
+which already has the correct origin.
+
+You can also edit the parts in reference.gltf, where you can see
+them together. Before exporting a part, select it and do the 
+following:
+
+    Alt+P > Clear Parent    Detach it from the rest of the body.
+    Alt+G, Alt+R            Reset its position and rotation.
+
+Then export it with Limit to > Selected Objects turned on.
+
+
+Headwear
+--------
+
+You can also give a character's outfit a hat or other headwear.
+
+    packs/MyPack/
+        models/characters/1535/
+            headwear/model.glb
+
+See OC Santa for an example of a complete outfit, including
+a replacement head and a hat. A pack can also contain just a 
+hat, which then works with any outfit for that character!
+
+
+Damaged enemies
+---------------
+
+When you kill an enemy with a shot to the head or body, the game
+can swap its model for a damaged version, such as one without a
+head. You'll find these next to the living enemy in the Model
+Viewer, marked HURT 1 to HURT 4.
+
+Each version has its own ID, but shares most of its parts with the
+living enemy. If you replace those parts on the living enemy, the
+damaged versions will use them too. 
+
+You only need to replace the parts that are unique to each wound, 
+usually the head and torso.
+
+A full replacement for the Pig Cop (1286) and all of its damaged
+variants would look like this, with a model.glb in each of the 
+nested folders.
+
+    packs/MyPack/
+        models/characters/
+            1286/                   Living
+                head/
+                torso/
+                pelvis/
+                left_upper_arm/
+                left_forearm/
+                left_thigh/
+                ... etc
+
+            1821/                   HURT 1
+                head/
+                torso/
+            1824/                   HURT 2
+                head/
+                torso/
+            ... etc.
+
+
+Damage textures
+---------------
+
+In addition to damaged model parts, Overclocked introduces damage
+textures similar to those seen in games like Quake 2 and SiN. When
+the player hits the enemy in a specific part of their body, that
+part's texture will be swapped for a damaged variant.
+
+To add a damaged version of a texture, put it next to the original 
+and add _damaged to the filename.
+
+    packs/MyPack/
+        models/characters/1286/left_upper_arm/
+            model.gltf
+            model.bin
+            texture_00.png
+            texture_00_damaged.png
+
+Both textures must have the same dimensions and use the same UV
+layout.
+
+
+Props
+=====
+
+Props are the various 3D objects you see scattered around the
+levels of Zero Hour, ranging from office chairs to vending
+machines. This also includes the world models for things like
+weapons and ammunition.
+
+To replace an office chair, for example, you would create a
+folder like this:
+
+    packs/MyPack/
+        models/props/1963/
+            model.glb
+
+
+Interactions
+------------
+
+Duke Nukem games are known for their interactivity. While Zero Hour
+has some, it certainly could have more. To this end, Overclocked
+lets you make previously static props interactive.
+
+There is no scripting involved. You use Blender custom properties
+(Object Properties > Custom Properties) to choose what kind of prop 
+it is and to add a few optional properties to the model.
+
+    dnzh_type           use
+    dnzh_sound_use      664
+
+Put the properties on an object without a parent. When exporting
+the prop, make sure Custom Properties is turned on.
+
+The following sections cover each kind of prop. Only dnzh_type is
+required, so you can leave out any sounds and animations you don't
+need. Note that you need to have More Interactions turned on under
+Gameplay options to see these.
+
+
+Generic use
+-----------
+
+Something you can activate repeatedly.
+
+    dnzh_type           use
+    dnzh_sound_use      Sound played when used.
+    dnzh_duketalk       Duke's comment on first use.
+
+These are meant to be combined with an animation called use. The
+office chair in the OC Props replacement pack is a good example: it
+has one that simply spins the chair one full turn. It also has two
+sounds, and the game picks one at random:
+
+    dnzh_type           use
+    dnzh_sound_use_1    664
+    dnzh_sound_use_2    665
+
+The roulette table uses its own sound instead, which is a WAV file
+placed next to the model:
+
+    dnzh_type           use
+    dnzh_sound_use      roulette.wav
+
+
+Switches
+--------
+
+Something you can turn on and off, like a television or a tap.
+
+    dnzh_type           switch
+    dnzh_sound_on       Sound played when switched on.
+    dnzh_sound_running  Sound played continuously while on.
+    dnzh_sound_off      Sound played when switched off.
+    dnzh_duketalk       Duke's comment on first use.
+
+You can also add animations called on, running and off. The running
+animation repeats until the player switches it off. If you use
+running or off, you need to have on as well.
+
+The bathroom sink in the OC Props replacement pack has all three 
+animations and these properties:
+
+    dnzh_type           switch
+    dnzh_sound_on       179
+    dnzh_sound_running  14
+    dnzh_sound_off      180
+
+You can also make several variants of the animations. The game will
+pick one at random each time the prop is switched on. For example,
+the computer monitor in OC Props has two:
+
+    on_duke1            off_duke1
+    on_duke3d           off_duke3d
+
+The on / off animations will pick their corresponding option based
+on the appended name (can be anything.) So for example, if activating
+plays on_duke1, turning the same object off will use off_duke1.  
+
+
+Containers
+----------
+
+Something you can open and search for items, like a dresser.
+
+    dnzh_type              container
+    dnzh_loot              health, ammo or random
+    dnzh_sound_on          Sound played when opened.
+    dnzh_sound_off         Sound played when closed.
+    dnzh_duketalk          What Duke says when he finds something.
+    dnzh_duketalk_empty    What Duke says when he doesn't.
+
+You can also add animations called on and off for opening and
+closing it. The trash can in the OC Props pack has both animations 
+and these properties:
+
+    dnzh_type              container
+    dnzh_sound_on          676
+    dnzh_sound_off         677
+    dnzh_duketalk_1        424
+    dnzh_duketalk_2        1173
+    dnzh_duketalk_empty_1  1484
+    dnzh_duketalk_empty_2  949
+
+If you leave out dnzh_loot, about half of the props with this type
+in a level will have something in them. Set dnzh_loot to choose
+what goes inside a particular prop.
+
+When random loot is handed out, it consists of era-appropriate low
+level ammo (Blaster ammo, Shells, .45 ammo, etc.) and bandages. 
+
+Ammo is chosen from the types available in the level. If none are
+available, Duke will find a bandage instead.
+
+Note that the original game can also store items inside props. If the 
+original level designers placed an item inside a prop, Overclocked 
+always hands that out instead. 
+
+
+Healing
+-------
+
+Something you can use to restore health, like a vending machine.
+
+    dnzh_type           heal
+    dnzh_health         Amount of health restored. Defaults to 1.
+    dnzh_charges        Number of uses. Unlimited by default.
+    dnzh_delay          Time before receiving the health. 30 is
+                        one second. There is no delay by default.
+    dnzh_sound_use      Sound played when used.
+    dnzh_sound_heal     Sound played when receiving health.
+    dnzh_sound_empty    Sound played when out of charges.
+    dnzh_duketalk       Duke's comment on first use.
+
+If there's a delay, the player needs to stay close until it's over.
+You can also add an animation called use.
+
+For example, see the vending machines in the OC Props pack:
+
+    dnzh_type           heal
+    dnzh_health         3
+    dnzh_charges        5
+    dnzh_delay          28
+    dnzh_sound_use      53
+    dnzh_sound_heal     695
+    dnzh_sound_empty    213
+
+
+Toilets
+-------
+
+Something you take a piss in.
+
+    dnzh_type           toilet
+
+Place an Empty called bowl in your prop to tell Duke where to aim.
+The game takes care of the rest.
+
+Please do not abuse this newly found power.
+
+
+Moving props
+------------
+
+For a prop that moves all the time, like a ceiling fan, simply add
+an animation called loop. It doesn't need any properties.
+
+
+Interface graphics
+==================
+
+You can also replace some of the graphics used in the game's
+menus, for example the level previews and backgrounds shown
+at the end of each level.
+
+These go under a folder called interface/ inside your pack.
+Both PNG and WebP files are supported.
+
+    packs/MyPack/
+        interface/
+            chapter_1.png
+            levels/
+                0.png
+                hd/
+                    0.png
+
+    Filename                Description
+
+    levels/N.png            Level preview
+    levels/hd/N.png         Modern level preview
+    chapter_1.png           Present Day
+    chapter_1_night.png     Post Apocalypse
+    chapter_2.png           Wild West
+    chapter_3.png           Victorian
+    chapter_4.png           Present Day 2
+    chapter_5.png           DukeMatch
+
+Replace N with the map number, without leading zeros. You 
+can find the map numbers under F2 > Levels.
+
+For the other replaceable interface graphics, I recommend 
+looking inside the OC Interface pack.
+
+
+Skyboxes
+========
+
+You can replace the skybox individually for each level.
+
+For example, to replace the skyline in Mean Streets:
+
+    packs/MyPack/
+        skyboxes/0.png
+
+The image should be 400 x 240 or 800 x 480 pixels. Make sure
+the left and right edges line up, as the image repeats
+horizontally.
+
+    Resolution      Horizon         Keep opaque
+
+    400 x 240       Row 156         Bottom 60 rows
+    800 x 480       Row 312         Bottom 120 rows
+
+Leave the sky above the buildings transparent if you want to
+retain the game's gradient and sun.
+
+It's also possible to add some depth to the skybox by specifying
+the position and dimensions of individual buildings in an
+accompanying text file.
+
+    packs/MyPack/
+        skyboxes/0.png
+        skyboxes/0.txt
+
+This is a little more experimental, and I'd recommend looking
+at the examples in OC Skyboxes if you're interested in doing this.
+
+Mean Streets, Nuclear Winter, Wetworld, Fallout, Under Siege,
+The Brothers Nukem and Zero Hour all use this trick.
+
+
+Custom music
+============
+
+Unlike the other replacements, custom music goes directly into
+the music/ folder in your game folder.
+
+Once again, use the map number as the filename.
+
+    music/0.ogg
+
+This would replace the music in Mean Streets.
+
+You can also have the game play music from another level by
+creating a text file containing the name of the song as it
+appears in the Sound Player.
+
+For example, creating a file called music/10.txt with the
+following contents would give Fort Roswell the music from
+Dry Town.
+
+    WESTERN 1
+
+To enable custom music, turn on Custom Soundtrack under
+Options > Audio.

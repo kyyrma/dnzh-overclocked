@@ -1,0 +1,27 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+  AfterControlStatement: Always
+  AfterCaseLabel: true
+  BeforeElse: true
+  AfterStruct: false
+  AfterEnum: false
+  AfterUnion: false
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: true
+AlignConsecutiveMacros: AcrossComments
+AlignTrailingComments: false
+PointerAlignment: Right
+IndentCaseLabels: false
+SortIncludes: Never
+Cpp11BracedListStyle: false
+ReflowComments: false
+MaxEmptyLinesToKeep: 1
+TypeNames: [u8, u16, u32, u64, s8, s16, s32, s64, f32, f64]

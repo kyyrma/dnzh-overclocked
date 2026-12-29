@@ -1,0 +1,22 @@
+# Kept separate from optional packs so the wizard can display pictures before installing anything.
+file(WRITE setup_media.inc "")
+set(entries "")
+set(files regular.ttf bold.ttf heading.ttf chapter_1.webp chapter_1_night.webp chapter_2.webp chapter_3.webp
+        chapter_4.webp chapter_5.webp setup32.png folder16.png folder32.png
+        ok32.png warn32.png info32.png bad32.png ask32.png)
+if(EXISTS "${MEDIA}/menu_emblem.webp")
+    list(APPEND files menu_emblem.webp)
+endif()
+foreach(name IN LISTS files)
+    get_filename_component(id "${name}" NAME_WE)
+    if(id STREQUAL "heading")
+        file(READ "${CMAKE_CURRENT_LIST_DIR}/../data/fonts/LiberationSans-Bold.ttf" bytes HEX)
+    else()
+        file(READ "${MEDIA}/${name}" bytes HEX)
+    endif()
+    string(REGEX REPLACE "(..)" "0x\\1," bytes "${bytes}")
+    string(REGEX REPLACE "((0x..,)(0x..,)(0x..,)(0x..,)(0x..,)(0x..,)(0x..,)(0x..,))" "\\1\n" bytes "${bytes}")
+    file(APPEND setup_media.inc "static const unsigned char asset_${id}[] = {\n${bytes}};\n")
+    string(APPEND entries "    {\"${id}\", asset_${id}, sizeof(asset_${id})},\n")
+endforeach()
+file(APPEND setup_media.inc "static const Resource resources[] = {\n${entries}};\n")
