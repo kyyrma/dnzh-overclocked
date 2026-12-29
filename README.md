@@ -33,7 +33,7 @@ Half-Life, SiN, Soldier of Fortune, Quake or No One Lives Forever.
 ### 2. Accessibility beats dogma.
 
 Even with all the optional enhancements turned off, Overclocked isn't
-intended to be a one-to-one recreation of the original game or a strictly
+meant to be a one-to-one recreation of the original game or a strictly
 period-accurate throwback.
 
 I've taken liberties with the original design where I believe they make
@@ -52,7 +52,7 @@ very modest hardware.
 - Modern mouse and keyboard controls, gamepad support and customizable bindings.
 - Widescreen rendering, uncapped frame rates and optional CRT filters.
 - Enhanced textures, character models, weapons, props and skyboxes.
-- Additional environmental interactions, destructible objects and an expanded gore system.
+- New environmental interactions, destructible objects and an expanded gore system.
 - Optional objective markers, checkpoints and subtitles.
 - Rebalanced difficulty settings and a new difficulty, *Damn I'm Good*.
 - Split-screen cooperative play and expanded multiplayer options.
@@ -65,35 +65,41 @@ come in optional replacement packs.
 ## AI disclosure
 
 AI tools were used extensively throughout the development of the native
-version of Overclocked.
+version of Overclocked.  I know many members of the community object to 
+AI use on principle, and I want to be upfront about how I've used it so 
+everyone can make an informed decision about whether to engage with the 
+project.
 
 - **Programming.** Much of the programming was done via coding agents
   working from my specifications and feedback. Claude, Codex and
   Cursor were all used to various degrees in development, debugging,
   testing and documentation.
+  
 - **Textures and artwork.** OpenAI's image generation models were used
   for texture upscaling, restoration and additional artwork. For simpler
   texture upscales, I used ESRGAN on my local hardware.
+  
 - **3D modelling.** AI agents were given access to Blender through Blender
   MCP to assist with modelling, mesh editing, UV unwrapping and texturing.
+  
 - **Subtitles.** I used NVIDIA Canary-1B-v2 to transcribe the original
   game dialogue on my local hardware.
 
 Each replacement pack includes a README further detailing its source 
-material and how its assets were produced. The packs are separate from the 
-source code.
+material and how its assets were produced. The packs are separate from 
+the source code.
 
-How much of the code was AI-assisted? It's difficult to quantify, but if
-you feel strongly about the question, the honest answer is probably more
+**How much of the code was AI-assisted?** It's difficult to quantify, but 
+if you feel strongly about the question, the honest answer is probably more 
 than you'd be comfortable with.
 
 I've put significant effort into the performance, stability, security and
-maintainability of Overclocked. For what it's worth, I believe the result
-is a better port than I could have made without AI.
+maintainability of Overclocked. For what it's worth, I personally believe 
+the end result is a better port than I could have made without AI.
 
 I take final responsibility for any code I release and for fixing the
 problems that inevitably turn up. That also means you are welcome to use 
-coding assistants when contributing to Overclocked, provided you're prepared
+coding assistants when contributing to Overclocked, provided you're willing
 to do the same.
 
 ## System requirements
@@ -117,8 +123,8 @@ to do the same.
 
 [Download Overclocked](https://dnzh-overclocked.com) for Windows, Linux
 or Mac, or [build it yourself](#building-from-source) from this repository.
-You'll need your own copy of the US Nintendo 64 release of
-Duke Nukem: Zero Hour.
+You'll also need your own copy of the US Nintendo 64 release of Duke Nukem: 
+Zero Hour.
 
 1. Extract the package into a writable folder. On a Mac, drag
    `Overclocked.app` into your Applications folder.
@@ -131,25 +137,26 @@ Duke Nukem: Zero Hour.
 3. Drop your ROM onto the Setup window or browse to it.
 4. Choose your replacement packs and select **Install**, then **Finish**.
 
-The game comes with all eight optional packs. You can also get the
-[replacement packs separately](https://dnzh-overclocked.com) for a
-source build or a fresh copy of a pack. Extract the collection once
-and leave the individual ZIPs intact. Setup works offline.
+The All-in-One comes with all eight optional asset packs. You can also get 
+the [replacement packs separately](https://dnzh-overclocked.com) for a source 
+build or a fresh copy of a pack.
 
-To run Setup again, use **Setup.cmd** in the Windows release or run
-the game with `-setup`. Browse to a ZIP or a folder of ZIPs and check
-the packs you want. Setup backs up files it replaces on a reinstall.
-Install community packs directly in `packs/` as described in
-[REPLACEMENTS.txt](REPLACEMENTS.txt).
+If you ever need to run the Setup again, use **Setup.cmd** in the Windows 
+release or run the game with `-setup`.
 
-Keep your old installation when upgrading. Saved games depend on the
-exact build and memory layout. Demo playback can change between builds.
+For community packs, you can extract them directly in `packs/` as described 
+in [REPLACEMENTS.txt](REPLACEMENTS.txt). Note that new community packs are 
+disabled by default.
+
+I recommend keeping your old installation when upgrading. Saved games depend 
+on the exact build and memory layout, and demo playback can also change between 
+builds.
 
 ## Building from source
 
 ### Windows
 
-Install Visual Studio with the **Desktop development with C++** workload.
+You need Visual Studio with the **Desktop development with C++** workload.
 Open the **x64 Native Tools Command Prompt** and run this from the project 
 folder:
 
@@ -179,12 +186,17 @@ cmake --build build
 ./build/Overclocked
 ```
 
+### Replacement Packs
+
+Note that the public repository does not contain any of the asset replacement
+packs. If you build the project from source and would like to use the asset
+packs, please download them separately from the [Overclocked website](https://dnzh-overclocked.com).
+
 ## Contributing
 
-If you're interested in creating your own asset replacements, see
-[REPLACEMENTS.txt](REPLACEMENTS.txt). Currently there is limited support for
-replacing textures, models, animations and sounds without modifying the game's 
-source code.
+If you're interested in creating your own asset replacements, see [REPLACEMENTS.txt](REPLACEMENTS.txt). 
+Currently there is limited support for replacing textures, models, animations 
+and sounds without modifying the game's source code.
 
 If you're considering contributing to Overclocked directly, please keep the 
 project's [design principles](#design-principles) in mind.
@@ -256,6 +268,13 @@ The audio mixer is adapted from
 The CRT filter is based on
 [crt-lottes](https://github.com/libretro/glsl-shaders/blob/master/crt/shaders/crt-lottes.glsl),
 a public domain shader by Timothy Lottes.
+
+### Duke Nukem Restoration Community
+
+Mighty Foot Studios graciously let me set up shop on their Discord channel.
+I would have never been able to achieve the current form of Overclocked without 
+the help of the numerous community members who reported bugs, issues and their 
+ideas for what would make the experience better while it was still a modpack.
 
 ### Libraries
 
