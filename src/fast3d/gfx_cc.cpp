@@ -26,7 +26,7 @@ void gfx_cc_get_features(uint64_t shader_id0, uint32_t shader_id1, struct CCFeat
     cc_features->clamp[1][1] = (shader_id1 & SHADER_OPT_TEXEL1_CLAMP_T);
 
     cc_features->used_textures[0] = false;
-    cc_features->used_textures[1] = false;
+    cc_features->used_textures[1] = (shader_id1 & SHADER_OPT_EYE_MASK) != 0;
     cc_features->used_masks[0] = false;
     cc_features->used_masks[1] = false;
     cc_features->used_blend[0] = false;

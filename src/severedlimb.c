@@ -100,7 +100,7 @@ bool severedlimb_draw(s16 sprite)
     /* severedlimb_get_models keeps joint order. Physics still uses the original hull. */
     limbs = sLimbMask[sprite];
     gibcap_draw_model(models[0]);
-    replacements_draw_limb(sCharacterPicnum[sprite], first_limb(limbs), models[0], -1, wounds_damage_mask(sprite));
+    replacements_draw_limb(sCharacterPicnum[sprite], first_limb(limbs), models[0], -1, sprite);
     for (i = 1; i < count; i++)
     {
         if (gModelMatrixCount >= MODEL_MTX_MAX)
@@ -111,7 +111,7 @@ bool severedlimb_draw(s16 sprite)
         gModelMatrixCount++;
         gibcap_draw_model(models[i]);
         limbs &= limbs - 1;
-        replacements_draw_limb(sCharacterPicnum[sprite], first_limb(limbs), models[i], -1, wounds_damage_mask(sprite));
+        replacements_draw_limb(sCharacterPicnum[sprite], first_limb(limbs), models[i], -1, sprite);
         gSPPopMatrix(gpDisplayList++, G_MTX_MODELVIEW);
     }
     return true;

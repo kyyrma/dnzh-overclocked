@@ -55,6 +55,7 @@ enum {
 #define SHADER_OPT_TEXEL1_BLEND (1 << 15)
 #define SHADER_OPT_LIT (1 << 16)
 #define SHADER_OPT_GLOW (1 << 17)
+#define SHADER_OPT_EYE_MASK (1 << 18)
 
 struct ColorCombinerKey {
     uint64_t combine_mode;

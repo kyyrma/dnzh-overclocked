@@ -568,9 +568,13 @@ static struct ShaderProgram* gfx_opengl_create_and_load_new_shader(uint64_t shad
         }
     }
     if (cc_features.opt_glow) {
+        if (shader_id1 & SHADER_OPT_EYE_MASK) {
+            append_line(fs_buf, &fs_len, "vec3 eye = vec3(min(texVal0.r, texVal1.r), max(texVal0.gb, texVal1.gb));");
+        } else {
+            append_line(fs_buf, &fs_len, "vec3 eye = texVal0.rgb;");
+        }
         fs_len += sprintf(fs_buf + fs_len,
-                          "float glowing = smoothstep(%f, %f, texVal0.r) * (1.0 - smoothstep(%f, %f, max(texVal0.g, "
-                          "texVal0.b)));\n",
+                          "float glowing = smoothstep(%f, %f, eye.r) * (1.0 - smoothstep(%f, %f, max(eye.g, eye.b)));\n",
                           GLOW_RED_LEAST, GLOW_RED_FULL, GLOW_OTHER_FULL, GLOW_OTHER_LEAST);
         fs_len += sprintf(fs_buf + fs_len, "vec3 glowColour = min(texVal0.rgb * %f + vec3(0.0, %f, %f), 1.0);\n",
                           GLOW_BOOST, GLOW_CORE_GREEN, GLOW_CORE_BLUE);

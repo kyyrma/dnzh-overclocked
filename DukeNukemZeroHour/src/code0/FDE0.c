@@ -1307,9 +1307,6 @@ static void func_8001270C(_FDE0UnkStruct2 *arg0, s16 arg1)
             if (!(gActor[m].unk68 & (1 << arg1)))
 #endif
             {
-#ifdef OVERCLOCKED
-                lights_begin_eyes(D_801AE8F4, arg1);
-#endif
                 if ((gpSprite[D_801AE8F4].statnum == 10) && CAMPAIGN)
                 {
                     playernum = gpSprite[D_801AE8F4].unk16;
@@ -1388,8 +1385,7 @@ static void func_8001270C(_FDE0UnkStruct2 *arg0, s16 arg1)
                         }
                     }
 #ifdef OVERCLOCKED
-                    replacements_draw_limb(gpSprite[D_801AE8F4].picnum, arg1, model1, -1,
-                                           wounds_damage_mask(D_801AE8F4));
+                    replacements_draw_limb(gpSprite[D_801AE8F4].picnum, arg1, model1, -1, D_801AE8F4);
 #else
                     drawModel(model1);
 #endif
@@ -1416,14 +1412,12 @@ static void func_8001270C(_FDE0UnkStruct2 *arg0, s16 arg1)
                         }
                     }
 #ifdef OVERCLOCKED
-                    replacements_draw_limb(gpSprite[D_801AE8F4].picnum, arg1, model2, -1,
-                                           wounds_damage_mask(D_801AE8F4));
+                    replacements_draw_limb(gpSprite[D_801AE8F4].picnum, arg1, model2, -1, D_801AE8F4);
 #else
                     drawModel(model2);
 #endif
                 }
 #ifdef OVERCLOCKED
-                lights_end_eyes();
                 wounds_draw_stump(D_801AE8F4, arg1);
 #endif
             }

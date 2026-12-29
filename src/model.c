@@ -39,7 +39,7 @@
 /* Native Fast3D has 128 slots. gSPVertex encodes the end in seven bits,
    so at slot zero 126 is the largest batch of whole triangle pairs. */
 #define VERTEX_BATCH_MAX    126
-#define LOAD_TILE_COMMANDS  16
+#define LOAD_TILE_COMMANDS  16 /* two seven-command tiles and the eye mask on/off pair */
 #define COMMANDS_PER_PART   3
 #define SOLID_SIDE          4
 #define SOLID_SIZE          (SOLID_SIDE * SOLID_SIDE * IMAGE_RGBA32_BYTES)
@@ -732,6 +732,17 @@ static const char *fill_vertices(const cgltf_primitive *primitive, const Picture
     return NULL;
 }
 
+static Gfx *load_tile(Gfx *gfx, const Picture *texture, s32 tile)
+{
+    s32 masks = wrap_mask(texture->width), maskt = wrap_mask(texture->height);
+    s32 stride = row_stride(texture->width);
+
+    gDPLoadMultiTile(gfx++, texture->pixels, tile * 256, tile, G_IM_FMT_RGBA, G_IM_SIZ_32b, stride, texture->height,
+                     0, 0, stride - 1, texture->height - 1, 0, (masks == G_TX_NOMASK) ? G_TX_CLAMP : G_TX_WRAP,
+                     (maskt == G_TX_NOMASK) ? G_TX_CLAMP : G_TX_WRAP, masks, maskt, G_TX_NOLOD, G_TX_NOLOD);
+    return gfx;
+}
+
 static bool build_mesh(Model *model, const char *folder, const cgltf_mesh *mesh, Mesh *compiled)
 {
     s32 commands = 1;
@@ -775,12 +786,12 @@ static bool build_mesh(Model *model, const char *folder, const cgltf_mesh *mesh,
         const cgltf_primitive *primitive = &mesh->primitives[at];
         const cgltf_image *image = material_image(primitive->material);
         ModelTexture *loaded = image ? &model->textures[cgltf_image_index(model->data, image)] : NULL;
-        Gfx *start = gfx;
+        Gfx *start;
         Picture texture;
         const char *unreadable;
         bool glows = material_glows(primitive->material);
         bool doubleSided = primitive->material && primitive->material->double_sided;
-        s32 count = vertex_count(primitive), masks, maskt, stride;
+        s32 count = vertex_count(primitive);
 
         if (count == 0)
             continue;
@@ -795,18 +806,25 @@ static bool build_mesh(Model *model, const char *folder, const cgltf_mesh *mesh,
             fprintf(stderr, "%s: cannot read %s\n", folder, unreadable);
             return false;
         }
-        masks = wrap_mask(texture.width);
-        maskt = wrap_mask(texture.height);
-        stride = row_stride(texture.width);
         if (loaded && (loaded->book.count > 1))
         {
             note_flipbook_load(&loaded->book, gfx);
             if (damaged)
                 note_flipbook_load(&loaded->book, damaged);
         }
-        gDPLoadTextureTile(gfx++, texture.pixels, G_IM_FMT_RGBA, G_IM_SIZ_32b, stride, texture.height, 0, 0, stride - 1,
-                           texture.height - 1, 0, (masks == G_TX_NOMASK) ? G_TX_CLAMP : G_TX_WRAP,
-                           (maskt == G_TX_NOMASK) ? G_TX_CLAMP : G_TX_WRAP, masks, maskt, G_TX_NOLOD, G_TX_NOLOD);
+        gfx = load_tile(gfx, &texture, 0);
+        if (damaged)
+        {
+            if (loaded && loaded->damaged)
+            {
+                /* Blood can use the exact eye colour. Keep the intact image as the glow mask. */
+                damaged = load_tile(damaged, &texture, 1);
+                gSPExtraGeometryMode(damaged++, 0, G_EYE_MASK_EXT);
+                texture.pixels = loaded->damaged;
+            }
+            damaged = load_tile(damaged, &texture, 0);
+        }
+        start = gfx;
         if (glows)
             gSPClearGeometryMode(gfx++, G_LIGHTING);
         if (doubleSided)
@@ -840,14 +858,13 @@ static bool build_mesh(Model *model, const char *folder, const cgltf_mesh *mesh,
             gSPExtraGeometryMode(gfx++, G_DOUBLE_SIDED_EXT, 0);
         if (glows)
             gSPSetGeometryMode(gfx++, G_LIGHTING);
-        /* Fast3D consumes these later. Both lists share vertices, but the texture
-           address in the first command must stay valid for each queued draw. */
+        /* Both lists share the same geometry. */
         if (damaged)
         {
             memcpy(damaged, start, (gfx - start) * sizeof(Gfx));
-            if (loaded && loaded->damaged)
-                gDPSetTextureImage(damaged, G_IM_FMT_RGBA, G_IM_SIZ_32b, stride, loaded->damaged);
             damaged += gfx - start;
+            if (loaded && loaded->damaged)
+                gSPExtraGeometryMode(damaged++, G_EYE_MASK_EXT, 0);
         }
         vertices += count;
     }

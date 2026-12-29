@@ -23,7 +23,6 @@
 #include "../image.h"
 #include "../textures.h"
 #include "../gfx_ext.h"
-#include "../lights.h"
 #include "../profile.h"
 
 using namespace std;
@@ -330,7 +329,7 @@ static void gfx_generate_cc(struct ColorCombiner* comb, const ColorCombinerKey& 
     uint64_t shader_id0 = 0;
     uint32_t shader_id1 = key.options;
     uint8_t shader_input_mapping[2][7] = { { 0 } };
-    bool used_textures[2] = { false, false };
+    bool used_textures[2] = { false, (key.options & SHADER_OPT_EYE_MASK) != 0 };
     for (int i = 0; i < 2 && (i == 0 || is_2cyc); i++) {
         uint32_t rgb_a = (key.combine_mode >> (i * 28)) & 0xf;
         uint32_t rgb_b = (key.combine_mode >> (i * 28 + 4)) & 0xf;
@@ -894,7 +893,7 @@ static void gfx_sp_matrix(uint8_t parameters, const int32_t* addr) {
     if (parameters & G_MTX_PROJECTION) {
         if (parameters & G_MTX_LOAD) {
             // keeps dynamic lights from bleeding onto the 3D HUD elements, whose models sit near the origin
-            rsp.extra_geometry_mode &= ~(G_LIT_EXT | G_GLOW_EXT);
+            rsp.extra_geometry_mode &= ~(G_LIT_EXT | G_GLOW_EXT | G_EYE_MASK_EXT);
             memcpy(rsp.P_matrix, matrix, sizeof(matrix));
         } else {
             gfx_matrix_mul(rsp.P_matrix, matrix, rsp.P_matrix);
@@ -1281,6 +1280,7 @@ bool TriangleRun::prepare(bool first_vertex_lit) {
         (rdp.other_mode_l & (3 << 24)) == (G_BL_0 << 24) && (rdp.other_mode_l & (3 << 20)) == (G_BL_CLR_MEM << 20);
     use_grayscale = rdp.grayscale;
     bool use_modulate = use_alpha && (rsp.extra_geometry_mode & G_MODULATE_EXT) != 0;
+    bool glow = (rsp.extra_geometry_mode & G_GLOW_EXT) != 0;
 
     if (texture_edge) {
         use_alpha = true;
@@ -1309,6 +1309,9 @@ bool TriangleRun::prepare(bool first_vertex_lit) {
     }
     if (use_grayscale) {
         cc_options |= (uint64_t)SHADER_OPT_GRAYSCALE;
+    }
+    if (glow && (rsp.extra_geometry_mode & G_EYE_MASK_EXT)) {
+        cc_options |= SHADER_OPT_EYE_MASK;
     }
 
     ColorCombinerKey key;
@@ -1397,8 +1400,7 @@ bool TriangleRun::prepare(bool first_vertex_lit) {
 
     // Dynamic lighting uses the texture's RGB and would wash out the tint on intensity masks like blood and smoke.
     lit = vertex_lit && comb->used_textures[0] && (rdp.texture_tile[rdp.first_tile_index].fmt != G_IM_FMT_I);
-    bool glow = ((rsp.extra_geometry_mode & G_GLOW_EXT) != 0) && comb->used_textures[0] &&
-                lights_has_eyes(rdp.loaded_texture[rdp.texture_tile[rdp.first_tile_index].tmem].addr);
+    glow = glow && comb->used_textures[0];
     uint32_t kind = clamp_mask | (lit ? PRG_LIT : 0) | (glow ? PRG_GLOW : 0);
     struct ShaderProgram* prg = comb->prg[kind];
     if (prg == NULL) {

@@ -345,7 +345,7 @@ static void draw_limb(const Entry *entry, Anim *anim, s16 frame, s16 index)
     if (skeleton->model_list[index] != NULL)
     {
         if (entry->replacement != 0)
-            replacements_draw_limb(entry->id, index, skeleton->model_list[index], entry->replacement - 1, 0);
+            replacements_draw_limb(entry->id, index, skeleton->model_list[index], entry->replacement - 1, -1);
         else
             drawModel(skeleton->model_list[index]);
     }

@@ -6,6 +6,7 @@
 #include "common.h"
 #include "names.h"
 #include "code0/37090.h"
+#include "code0/main.h"
 #include "code0/data/modelinfo.h"
 
 #include "configfile.h"
@@ -13,6 +14,8 @@
 #include "font.h"
 #include "gamedefs.h"
 #include "gamenames.h"
+#include "gfx_ext.h"
+#include "lights.h"
 #include "limbs.h"
 #include "model.h"
 #include "packs.h"
@@ -498,21 +501,30 @@ ReplacementTarget replacements_target(s32 index)
 
 /* The game has already selected the visible joint and substituted armour or equipment.
    A preview shows only its own pack. */
-void replacements_draw_limb(s16 picnum, s16 limb, ModelInfo *original, s32 preview, u32 damage)
+void replacements_draw_limb(s16 picnum, s16 limb, ModelInfo *original, s32 preview, s16 sprite)
 {
     const Skeleton *body = getSkeleton(picnum);
     const Replacement *part = NULL, *wear = NULL;
     s32 slot = picnum - MODELLIST;
     s32 pack = (preview >= 0) ? sFound[preview].packId : ANY_PACK;
+    u32 damage = (sprite >= 0) ? wounds_damage_mask(sprite) : 0;
+    bool glow = false;
 
     if ((body != NULL) && (limb < SKELETON_LIMBS_MAX) && (limb_model(body, limb) == original))
     {
         part = find_part(slot, limb, pack);
         if ((limb == LIMB_HEAD) && (SKELETON_KIND(body) == SKELETON_HUMAN))
+        {
+            glow = configGlowingEyes && (sprite >= 0) && lights_has_eyes(sprite);
             wear = find_part(slot, PART_HEADWEAR, pack);
+        }
     }
+    if (glow)
+        gSPExtraGeometryMode(gpDisplayList++, 0, G_GLOW_EXT);
     if ((part == NULL) || !model_draw_limb(part->parts[limb], configVisibleDamage && (damage & (1u << limb))))
         drawModel(original);
+    if (glow)
+        gSPExtraGeometryMode(gpDisplayList++, G_GLOW_EXT, 0);
     if (wear != NULL)
         model_draw(wear->parts[PART_HEADWEAR], -1, 0.0f);
 }

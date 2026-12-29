@@ -52,7 +52,7 @@
 #define G_ASPECT_TOP_EXT    0x00000400
 #define G_ASPECT_BOTTOM_EXT 0x00000800
 #define G_ASPECT_RISE_EXT   (G_ASPECT_TOP_EXT | G_ASPECT_BOTTOM_EXT)
-/* Loading a projection matrix clears G_LIT_EXT and G_GLOW_EXT. */
+/* Loading a projection matrix clears lighting and eye glow. */
 #define G_LIT_EXT           0x00001000
 /* permits bilinear filtering with the option off, unless the effective filter is point */
 #define G_FILTERED_EXT      0x00002000
@@ -63,8 +63,9 @@
 #define G_NEAR_BEHIND_EXT   0x00008000
 /* draws the edges of each triangle again as thin lines */
 #define G_EDGE_FILL_EXT     0x00010000
-/* Eye glow applies only to head textures recognised by lights_has_eyes. */
+/* Eye glow covers the live head only. Damaged materials supply the intact face on tile 1. */
 #define G_GLOW_EXT          0x00020000
+#define G_EYE_MASK_EXT      0x00080000
 
 /* A double-sided glTF material can be drawn inside a pass that already
    disabled culling, for example a limb or the replacement preview. */

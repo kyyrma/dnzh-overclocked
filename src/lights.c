@@ -68,7 +68,6 @@ static Skeleton *const sRedEyed[] = {
 };
 
 static PointLight sLights[LIGHTS_MAX];
-static bool sEyesGlowing;
 
 static f32 life_left(const PointLight *light, f32 blend)
 {
@@ -212,7 +211,7 @@ static void light_shocks(void)
                       SHOCK_INTENSITY * shock_pulse(0.0f), SHOCK_TICKS);
 }
 
-static bool has_red_eyes(s16 sprite)
+int lights_has_eyes(short sprite)
 {
     const Skeleton *skeleton = getSkeleton(gpSprite[sprite].picnum);
     const Actor *actor = sprite_actor(sprite);
@@ -276,37 +275,6 @@ void lights_glow_shocked(short sprite, unsigned short *r, unsigned short *g, uns
     *r = (u16)MIN(*r + lroundf(sShockColour[0] * glow), 0xFF);
     *g = (u16)MIN(*g + lroundf(sShockColour[1] * glow), 0xFF);
     *b = (u16)MIN(*b + lroundf(sShockColour[2] * glow), 0xFF);
-}
-
-int lights_has_eyes(const void *texels)
-{
-    s32 i;
-
-    if (texels == NULL)
-        return false;
-
-    for (i = 0; i < ARRAY_COUNT(sRedEyed); i++)
-    {
-        const ModelInfo *head = sRedEyed[i]->model_list[LIMB_HEAD];
-
-        if ((head->ramaddr != NULL) && ((uintptr_t)texels - (uintptr_t)head->ramaddr < MODEL_DSIZE(head)))
-            return true;
-    }
-    return false;
-}
-
-void lights_begin_eyes(short sprite, int limb)
-{
-    sEyesGlowing = configGlowingEyes && (limb == LIMB_HEAD) && has_red_eyes(sprite);
-    if (sEyesGlowing)
-        gSPExtraGeometryMode(gpDisplayList++, 0, G_GLOW_EXT);
-}
-
-void lights_end_eyes(void)
-{
-    if (sEyesGlowing)
-        gSPExtraGeometryMode(gpDisplayList++, G_GLOW_EXT, 0);
-    sEyesGlowing = false;
 }
 
 void lights_enable_world(void)

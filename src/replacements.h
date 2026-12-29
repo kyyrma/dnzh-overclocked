@@ -29,7 +29,7 @@ const char *replacements_part_name(const Skeleton *body, s32 limb, char joint[16
 void replacements_scan_pack(const char *pack, const char *root, bool enabled);
 void replacements_distinguish_label(s32 pack, s32 index);
 void replacements_refresh(void);
-void replacements_draw_limb(s16 picnum, s16 limb, ModelInfo *original, s32 preview, u32 damage);
+void replacements_draw_limb(s16 picnum, s16 limb, ModelInfo *original, s32 preview, s16 sprite);
 const Model *replacements_preview_part(s32 index, s16 limb);
 ReplacementTarget replacements_target(s32 index);
 Model *replacements_get_weapon(s32 weapon, ModelView view);
