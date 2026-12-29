@@ -16,10 +16,9 @@ mods for Zero Hour Recompiled. This native port has allowed me to take the
 idea considerably further.
 
 If you're interested in the history of Zero Hour, in early 2026 I had the 
-pleasure of [playing through some of Zero Hour with two of its original developers,
-Aaron Jenkins and Kevin Harrison](https://www.youtube.com/watch?v=Uzr93iSpKkU),
-and discussing its development, the character of Duke Nukem and working 
-at Eurocom.
+pleasure of playing through some of Zero Hour with two of its original developers,
+Aaron Jenkins and Kevin Harrison, and discussing its development, the character 
+of Duke Nukem and working at Eurocom. [You can watch it on YouTube.](https://www.youtube.com/watch?v=Uzr93iSpKkU)
 
 ## Design principles
 
