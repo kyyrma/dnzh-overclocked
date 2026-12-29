@@ -1,11 +1,12 @@
 # Duke Nukem: Zero Hour Overclocked
 
-**Overclocked is an opinionated port of the 1999 Nintendo 64
-third-person shooter, reimagined as a first-person shooter for the PC (and Mac and Linux!)**
+**Overclocked is an opinionated stand-alone port of Eurocom's 1999 
+Nintendo 64 classic, reimagined as a first-person shooter for Windows, 
+Mac and Linux.**
 
 For a franchise so closely associated with first-person shooters, it's
 always been funny to me how Duke has spent most of his career in
-platformers and third-person shooters. Of all the non-FPS entries in
+platformers and third-person shooters. Out of all the non-FPS entries in
 the series, I think Eurocom's Zero Hour came closest to capturing the
 atmosphere, attitude, humor and action of Duke Nukem 3D.
 
@@ -14,11 +15,11 @@ out on the PC instead, which I originally explored through a collection of
 mods for Zero Hour Recompiled. This native port has allowed me to take the 
 idea considerably further.
 
-If you're interested in the history of Zero Hour, I had the pleasure of
-[playing through some of the game with two of its original developers,
+If you're interested in the history of Zero Hour, in early 2026 I had the 
+pleasure of [playing through some of Zero Hour with two of its original developers,
 Aaron Jenkins and Kevin Harrison](https://www.youtube.com/watch?v=Uzr93iSpKkU),
-and talking to them about its development, the character of Duke Nukem
-and working at Eurocom.
+and discussing its development, the character of Duke Nukem and working 
+at Eurocom.
 
 ## Design principles
 
