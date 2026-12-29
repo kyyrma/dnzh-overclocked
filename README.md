@@ -138,10 +138,6 @@ Zero Hour.
 3. Drop your ROM onto the Setup window or browse to it.
 4. Choose your replacement packs and select **Install**, then **Finish**.
 
-The All-in-One comes with all eight optional asset packs. You can also get 
-the [replacement packs separately](https://dnzh-overclocked.com) for a source 
-build or a fresh copy of a pack.
-
 If you ever need to run the Setup again, use **Setup.cmd** in the Windows 
 release or run the game with `-setup`.
 
