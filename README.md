@@ -148,9 +148,8 @@ For community packs, you can extract them directly in `packs/` as described
 in [REPLACEMENTS.txt](REPLACEMENTS.txt). Note that new community packs are 
 disabled by default.
 
-I recommend keeping your old installation when upgrading. Saved games depend 
-on the exact build and memory layout, and demo playback can also change between 
-builds.
+I recommend keeping your old installation when upgrading. Saved games and
+demos do not currently work between versions.
 
 ## Building from source
 
