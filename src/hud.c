@@ -670,19 +670,29 @@ static void draw_throw_meter(f32 x, f32 y)
     setDrawMode2D();
 }
 
+/* image_draw_rect truncates both edges, which can pull a centred reticle up and left. */
+static f32 round_subpixel(f32 value)
+{
+    return roundf(value * RDP_SUBPIXELS) / RDP_SUBPIXELS;
+}
+
 static bool smooth_crosshair(s16 tile, f32 x, f32 y)
 {
     f32 lines = (tile > 0) ? gpTileInfo[getTileId(tile)].sizey : 0.0f;
-    f32 width = lines * draw2d_hud_unit_x();
     f32 height = lines * draw2d_hud_unit_y();
     const Picture *picture = image_get_crosshair(tile, height);
+    f32 halfWidth, halfHeight;
 
     if (picture == NULL)
         return false;
 
+    x = round_subpixel(x);
+    y = round_subpixel(y);
+    halfWidth = round_subpixel(lines * draw2d_hud_unit_x() / 2);
+    halfHeight = round_subpixel(height / 2);
     draw2d_anchor(SIDE_CENTRE, RISE_MIDDLE);
     draw2d_colour(sRed, 0xFF);
-    image_draw(picture, x - (width / 2), y - (height / 2), x + (width / 2), y + (height / 2));
+    image_draw(picture, x - halfWidth, y - halfHeight, x + halfWidth, y + halfHeight);
     gDPSetCombineMode(gpDisplayList++, G_CC_GAME_TWO_COLOUR, G_CC_PASS2);
     return true;
 }
@@ -888,7 +898,8 @@ static bool draw_scope_svg(SvgCache *cache, const char *path, f32 left, f32 top,
     gDPSetTexturePersp(gpDisplayList++, G_TP_NONE);
     gDPSetTextureFilter(gpDisplayList++, G_TF_BILERP);
     draw2d_colour(sWhite, 0xFF);
-    image_draw_colour(picture, left, top, left + width, top + height);
+    image_draw_colour(picture, round_subpixel(left), round_subpixel(top), round_subpixel(left + width),
+                      round_subpixel(top + height));
     gDPPipeSync(gpDisplayList++);
     setDrawMode2D();
     return true;
