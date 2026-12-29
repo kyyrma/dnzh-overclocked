@@ -1,12 +1,14 @@
 Duke Nukem: Zero Hour Overclocked
 =================================
 
-The license below applies only to kyyrma's own original contributions
-to Overclocked, to the extent that kyyrma is able to license them.
+Overclocked is an unofficial fan project. The MIT License below
+applies only to my original contributions to the project, to the
+extent that I hold the rights to them.
 
-It does not cover the original game, its decompilation, third-party
-libraries, artwork or other material in this project. These retain
-their respective copyrights and licensing terms.
+The original game, its decompilation, third-party libraries, artwork
+and other material retain their respective copyrights and licensing
+terms. Anyone redistributing or building on this project is responsible 
+for determining which permissions apply to their use.
 
 
 MIT License
