@@ -270,10 +270,10 @@ a public domain shader by Timothy Lottes.
 
 ### Duke Nukem Restoration Community
 
-Mighty Foot Studios graciously let me set up shop on their Discord channel.
-I would have never been able to achieve the current form of Overclocked without 
-the help of the numerous community members who reported bugs, issues and their 
-ideas for what would make the experience better while it was still a modpack.
+[Mighty Foot Productions](https://www.moddb.com/company/mighty-foot-productions)
+graciously let me set up shop on their Discord channel. Overclocked would
+have never achieved its current form without the help of the numerous
+community members.
 
 ### Libraries
 

@@ -209,6 +209,15 @@ Timothy Lottes.
     https://github.com/libretro/glsl-shaders/blob/master/crt/shaders/crt-lottes.glsl
 
 
+Duke Nukem Restoration Community
+
+Mighty Foot Productions graciously let me set up shop on their Discord
+channel. Overclocked would have never achieved its current form
+without the help of the numerous community members.
+
+    https://www.moddb.com/company/mighty-foot-productions
+
+
 Libraries
 
 * Sam Lantinga and contributors for SDL (zlib).
