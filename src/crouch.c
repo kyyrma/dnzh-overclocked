@@ -28,6 +28,7 @@
 /* The game sinks a wading player twice as far as it holds a floating player's eyes above water. */
 #define WADING_DEPTH     (2 * CROUCHED_HEIGHT)
 #define TILE_WATER_LEVEL 15
+#define STAT_TELEPORTER  9
 
 typedef enum {
     PHASE_STANDING,
@@ -166,12 +167,16 @@ static bool is_afloat(const Player *who)
 {
     const SpriteType *body = &gpSprite[PLAYER_SPRITE(who)];
     s32 level;
+    s16 i;
 
     if (!player_is_at_surface(who) || (who->cursectnum < 0))
         return false;
     switch (SECTOR_LOTAG(&gpSector[who->cursectnum]))
     {
     case SECTOR_WATER_SURFACE:
+        for (i = gHeadSpriteSect[who->cursectnum]; i >= 0; i = gNextSpriteSect[i])
+            if (gpSprite[i].statnum == STAT_TELEPORTER)
+                return true;
         return false;
     case SECTOR_UNDERWATER: /* any water with a level marker, pools included */
         return !water_level(who->cursectnum, &level) ||
@@ -186,7 +191,8 @@ void crouch_tick(s16 player, bool controlled)
     Player *who = &gPlayer[player];
     Stance *stance = &sStances[player];
     bool able = player_can_act(who) && !player_is_on_ladder(who);
-    bool canCrouch = able && !player_is_underwater(who) && !is_afloat(who);
+    bool swimming = player_is_underwater(who) || is_afloat(who);
+    bool canCrouch = able && !swimming;
     bool held = controlled && !player_is_scoped(who) && input_player_down(player, ACT_CROUCH);
     bool pressed = input_went_down(held, &stance->wasHeld);
 
@@ -200,7 +206,7 @@ void crouch_tick(s16 player, bool controlled)
     else if (configManualCrouch && canCrouch && pressed)
         stance->phase = PHASE_DOWN;
 
-    if (configManualCrouch && able && player_is_underwater(who) && held)
+    if (configManualCrouch && able && swimming && held)
         who->zvect = MIN(who->zvect + PLAYER_DIVE_STEP, PLAYER_DIVE_MAX);
     if ((stance->phase != PHASE_STANDING) && player_has_actor(player))
         hold_pose(player);
