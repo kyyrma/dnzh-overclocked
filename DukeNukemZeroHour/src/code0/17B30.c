@@ -1389,7 +1389,7 @@ void func_80017268(s16 spritenum)
 #ifdef OVERCLOCKED
         reach = use_pick_arms(i);
         armsBusy = arms_play_out_pump(i, ptr, D_800FE9D8[i] != 0, &settle) || (reach != NULL);
-        armsSteady = walk_is_on(i);
+        armsSteady = walk_is_on(i) || (!armsBusy && (settle || ptr->settling) && anim_is_pump(ptr5));
 #endif
 
         if (gPlayer[i].unk4E >= 450)
@@ -1529,7 +1529,10 @@ void func_80017268(s16 spritenum)
                         case 1:
 #ifdef OVERCLOCKED
                             r = arms_shot_frame(i, ptr->unk4, ptr5, ptr->unk0);
-                            func_80017134(ptr, ptr5, 10);
+                            if (anim_is_pump(ptr5) && (firstperson_shows_arms(i) || (ptr->unkC > 0)))
+                                ptr->unk4 = ptr5;
+                            else
+                                func_80017134(ptr, ptr5, 10);
                             ptr->unk0 = r;
 #else
                             func_80017134(ptr, ptr5, 10);
