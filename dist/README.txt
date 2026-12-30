@@ -1,9 +1,9 @@
 Duke Nukem: Zero Hour Overclocked
 =================================
 
-Overclocked is an opinionated port of the 1999 Nintendo 64
-third-person shooter, reimagined as a first-person shooter for the PC 
-(and Mac and Linux!)
+Overclocked is an opinionated stand-alone port of Eurocom's 1999
+Nintendo 64 classic, reimagined as a first-person shooter for Windows,
+Mac and Linux.
 
 https://dnzh-overclocked.com
 
@@ -29,11 +29,11 @@ Linux
         sudo apt install libsdl2-2.0-0
 
 
-Installation
-------------
+Playing Overclocked
+-------------------
 
 You'll need your own copy of the US Nintendo 64 release of
-Duke Nukem: Zero Hour. Use an unmodified .z64, .v64, .n64 or .rom file.
+Duke Nukem: Zero Hour.
 
 1. Extract the package into a writable folder. On a Mac, drag
    Overclocked.app into your Applications folder.
@@ -47,13 +47,10 @@ Duke Nukem: Zero Hour. Use an unmodified .z64, .v64, .n64 or .rom file.
 
 3. Drop your ROM onto the Setup window or browse to it.
 
-4. Choose the packs you want, then select Install and Finish.
-   Choose Clear All to play without any of the optional packs.
+4. Choose your replacement packs and select Install, then Finish.
 
-All eight packs are included. Setup works offline.
-
-On Windows, double-click Setup.cmd to return to Setup. You can also
-open a terminal in your game folder and enter
+If you ever need to run the Setup again, use Setup.cmd in the Windows
+release or run the game with -setup.
 
     Windows (PowerShell)    .\Overclocked.exe -setup
     Mac                     open -a Overclocked --args -setup
@@ -63,84 +60,66 @@ On a Mac, your game folder is ~/Library/Application Support/Overclocked.
 To open it, choose Go > Go to Folder in Finder and paste that path.
 
 
-Replacement packs
------------------
-
-Most enhancements are optional and can be configured individually.
-The new weapon models and animations, enhanced artwork and skyboxes
-come in optional replacement packs.
-
-To add or reinstall packs, open Setup again and check the ones you
-want. Setup keeps the files it replaces in a numbered Pack Backup
-folder. To restore a pack, close the game, move the new folder out
-of packs/ and copy the old one back from the backup. For music, copy
-the tracks you want back into music/.
-
-If you have a separate collection of official packs, extract it once.
-Keep the individual ZIPs intact. In Setup, choose Browse and select
-a ZIP or the folder containing them, then check the packs you want.
-
-Install community packs directly in packs/. You can enable, disable
-and reorder packs under Options > Graphics > Replacements. Community
-packs and Santa Duke start out disabled. To use the Christmas outfit,
-enable OC_Santa and move it above OC_Characters.
-
-For additional music, turn on Custom Soundtrack under Options > Audio.
+For community packs, you can extract them directly in packs/. Note
+that new community packs are disabled by default. You can enable,
+disable and reorder packs under Options > Graphics > Replacements.
 
 If you're interested in creating your own asset replacements, see
-packs/README.txt in the extracted package. You can replace
+packs/README.txt. Currently there is limited support for replacing
 textures, models, animations and sounds without modifying the game's
 source code.
 
-
-Updating
---------
-
-Look for new releases at https://dnzh-overclocked.com.
-Your version is shown in the main menu and the pause menu.
-
-Keep your previous installation and back up your game folder.
-Saved games need the same build and memory layout. Demos may play
-differently after an update. Keep your save folder, config.txt,
-packs.txt, packs and music for your progress and preferences.
+I recommend keeping your old installation when upgrading. Saved games
+and demos do not currently work between versions.
 
 
 AI disclosure
 -------------
 
-AI tools were used extensively throughout the development of the
-native version of Overclocked.
+AI tools were used extensively throughout the development of the native
+version of Overclocked. I know many members of the community object to
+AI use on principle, and I want to be upfront about how I've used it so
+everyone can make an informed decision about whether to engage with the
+project.
 
-Much of the programming was done via coding agents working from
-my specifications and feedback. Claude, Codex and Cursor were all
-used to various degrees in development, debugging, testing and
-documentation.
+* Programming. Much of the programming was done via coding agents
+  working from my specifications and feedback. Claude, Codex and
+  Cursor were all used to various degrees in development, debugging,
+  testing and documentation.
 
-AI tools were also used in texture upscaling, restoration, additional
-artwork, 3D modelling and dialogue transcription.
+* Textures and artwork. OpenAI's image generation models were used
+  for texture upscaling, restoration and additional artwork. For simpler
+  texture upscales, I used ESRGAN on my local hardware.
 
-More details are available online in the source repository:
+* 3D modelling. AI agents were given access to Blender through Blender
+  MCP to assist with modelling, mesh editing, UV unwrapping and texturing.
+
+* Subtitles. I used NVIDIA Canary-1B-v2 to transcribe the original
+  game dialogue on my local hardware.
+
+Each replacement pack includes a README further detailing its source
+material and how its assets were produced.
+
+
+Source code and license
+-----------------------
+
+The source code is available on GitHub:
 
     https://github.com/kyyrma/dnzh-overclocked
 
-Additionally, each replacement pack includes a README detailing its 
-source material and how its assets were produced.
+You're welcome to fork, modify and build on Overclocked.
 
-
-Source code and licenses
-------------------------
-
-The source code is available at
-
-    https://github.com/kyyrma/dnzh-overclocked
-
-You're welcome to fork, modify and build on it. All original
-contributions to Overclocked are available under the MIT License.
+All original contributions to Overclocked are available under the
+MIT License (licenses/LICENSE.txt).
 
 The original game, its decompilation, third-party libraries, artwork
 and other material retain their respective copyrights and licensing
-terms. You can find the licenses in licenses/, data/fonts/ and
-data/prompts/.
+terms. Anyone redistributing or building on this project is responsible
+for determining which permissions apply to their use.
+
+See Credits for further information about the origins of the project
+and its dependencies.
 
 
 Credits
