@@ -4,6 +4,10 @@
 Nintendo 64 classic, reimagined as a first-person shooter for Windows, 
 Mac and Linux.**
 
+[![Watch the trailer.](https://img.youtube.com/vi/-DkqZQ3WifY/hqdefault.jpg)](https://www.youtube.com/watch?v=-DkqZQ3WifY)
+
+_Click the image to watch the trailer on YouTube._
+
 For a franchise so closely associated with first-person shooters, it's
 always been funny to me how Duke has spent most of his career in
 platformers and third-person shooters. Out of all the non-FPS entries in
@@ -18,7 +22,7 @@ idea considerably further.
 If you're interested in the history of Zero Hour, in early 2026 I had the 
 pleasure of playing through some of Zero Hour with two of its original developers,
 Aaron Jenkins and Kevin Harrison, and discussing its development, the character 
-of Duke Nukem and working at Eurocom. [You can watch it on YouTube.](https://www.youtube.com/watch?v=Uzr93iSpKkU)
+of Duke Nukem and working at Eurocom. [You can listen to it here.](https://www.youtube.com/watch?v=Uzr93iSpKkU)
 
 ## Design principles
 
